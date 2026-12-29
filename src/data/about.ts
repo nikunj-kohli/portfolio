@@ -12,7 +12,7 @@ export const about = {
   codeforces: {
     rating: "1400+",
   },
-  resumeUrl: "https://drive.google.com/file/d/1HQEQ5Q7BhviTDFXiiWUrVu9X4KdlzLZm/view?usp=sharing",
+  resumeUrl: "https://docs.google.com/document/d/1AGM_unj_pMFBp65X645fqkzy7vP4f8quu6ydSTWlFLs/edit?usp=sharing",
   skills: [
     { name: "TypeScript", level: 95 },
     { name: "React / Next.js", level: 92 },

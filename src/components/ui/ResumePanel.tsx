@@ -7,21 +7,30 @@ import { about } from "@/data/about";
 import { cn } from "@/lib/utils";
 
 /** Google Drive /view links send X-Frame-Options: SAMEORIGIN and never embed.
- *  /preview is the embeddable variant. */
-function driveFileId(url: string): string | null {
-  const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-  return match ? match[1] : null;
+ *  /preview is the embeddable variant. Google Docs links also embed via /preview. */
+function googleFile(url: string): { kind: "drive" | "docs"; id: string } | null {
+  const drive = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if (drive) return { kind: "drive", id: drive[1] };
+  const docs = url.match(/docs\.google\.com\/document\/d\/([^/]+)/);
+  if (docs) return { kind: "docs", id: docs[1] };
+  return null;
 }
-function drivePreviewUrl(url: string): string {
-  const id = driveFileId(url);
-  return id ? `https://drive.google.com/file/d/${id}/preview` : url;
+function googlePreviewUrl(url: string): string {
+  const file = googleFile(url);
+  if (!file) return url;
+  return file.kind === "drive"
+    ? `https://drive.google.com/file/d/${file.id}/preview`
+    : `https://docs.google.com/document/d/${file.id}/preview`;
 }
-function driveDownloadUrl(url: string): string {
-  const id = driveFileId(url);
-  return id ? `https://drive.google.com/uc?export=download&id=${id}` : url;
+function googleDownloadUrl(url: string): string {
+  const file = googleFile(url);
+  if (!file) return url;
+  return file.kind === "drive"
+    ? `https://drive.google.com/uc?export=download&id=${file.id}`
+    : `https://docs.google.com/document/d/${file.id}/export?format=pdf`;
 }
-const RESUME_EMBED_URL = drivePreviewUrl(about.resumeUrl);
-const RESUME_DOWNLOAD_URL = driveDownloadUrl(about.resumeUrl);
+const RESUME_EMBED_URL = googlePreviewUrl(about.resumeUrl);
+const RESUME_DOWNLOAD_URL = googleDownloadUrl(about.resumeUrl);
 
 export function ResumePanel() {
   const activePanel = useGameStore((s) => s.activePanel);
