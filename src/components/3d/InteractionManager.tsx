@@ -111,9 +111,10 @@ export function InteractionManager() {
     }
 
     // About tablet on the mountain slope (instant open).
+    // The tablet sits at local (3.5, -4) inside AboutPeak.
     const tabletDist = Math.hypot(
       about.position.x + 3.5 - x,
-      about.position.z + 4 - z
+      about.position.z - 4 - z
     );
     if (tabletDist < INTERACTION_RADIUS) {
       items.push({
@@ -212,9 +213,8 @@ function handleInteraction(id: string) {
   const { openProject, openContact, openAbout } = useGameStore.getState();
 
   if (id === "resume") {
-    // window.open may be blocked if not user-initiated; fall back gracefully.
-    const win = window.open(about.resumeUrl, "_blank", "noopener,noreferrer");
-    if (!win) useGameStore.getState().openResume();
+    // Open the in-site Resume panel (embedded preview + Download/Open buttons).
+    useGameStore.getState().openResume();
     return;
   }
 

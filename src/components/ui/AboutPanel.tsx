@@ -41,7 +41,7 @@ export function AboutPanel() {
 
             <p className="text-white/70 mb-8 leading-relaxed">{about.bio}</p>
 
-            <div className="grid grid-cols-2 gap-4 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
               <div className="rounded-xl bg-orange-500/10 border border-orange-500/20 p-4 text-center">
                 <p className="text-2xl font-bold text-orange-400">
                   {about.leetcode.rating}
@@ -53,6 +53,12 @@ export function AboutPanel() {
                   {about.leetcode.solved}
                 </p>
                 <p className="text-sm text-white/50">Problems Solved</p>
+              </div>
+              <div className="rounded-xl bg-red-500/10 border border-red-500/20 p-4 text-center">
+                <p className="text-2xl font-bold text-red-400">
+                  {about.codeforces.rating}
+                </p>
+                <p className="text-sm text-white/50">Codeforces Rating</p>
               </div>
             </div>
 

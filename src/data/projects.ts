@@ -39,7 +39,7 @@ export const projects: Project[] = [
     metrics: ["8 DB tables", "WebSocket rooms", "10+ REST endpoints"],
     color: "#ff6600",
     demoUrl: "https://queue-away.pages.dev/",
-    githubUrl: "https://github.com/nikunj-kohli/Gossip",
+    githubUrl: "https://github.com/nikunj-kohli/Queue-Away",
     position: { x: 16, z: 3 },
   },
   {

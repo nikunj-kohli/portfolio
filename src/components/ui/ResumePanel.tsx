@@ -8,11 +8,20 @@ import { cn } from "@/lib/utils";
 
 /** Google Drive /view links send X-Frame-Options: SAMEORIGIN and never embed.
  *  /preview is the embeddable variant. */
-function drivePreviewUrl(url: string): string {
+function driveFileId(url: string): string | null {
   const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-  return match ? `https://drive.google.com/file/d/${match[1]}/preview` : url;
+  return match ? match[1] : null;
+}
+function drivePreviewUrl(url: string): string {
+  const id = driveFileId(url);
+  return id ? `https://drive.google.com/file/d/${id}/preview` : url;
+}
+function driveDownloadUrl(url: string): string {
+  const id = driveFileId(url);
+  return id ? `https://drive.google.com/uc?export=download&id=${id}` : url;
 }
 const RESUME_EMBED_URL = drivePreviewUrl(about.resumeUrl);
+const RESUME_DOWNLOAD_URL = driveDownloadUrl(about.resumeUrl);
 
 export function ResumePanel() {
   const activePanel = useGameStore((s) => s.activePanel);
@@ -48,8 +57,10 @@ export function ResumePanel() {
               </div>
               <div className="flex items-center gap-2">
                 <a
-                  href={about.resumeUrl}
+                  href={RESUME_DOWNLOAD_URL}
                   download
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm transition-colors"
                 >
                   <Download size={16} />

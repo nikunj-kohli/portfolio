@@ -204,6 +204,6 @@ export const useGameStore = create<GameState>()(
 // Dev/preview helper: lets you poke game state from the browser console
 // (e.g. `__game.unlockCustomization()` to preview the car without hunting
 // for the beacon). Harmless in production.
-if (typeof window !== "undefined") {
+if (typeof window !== "undefined" && process.env.NODE_ENV !== "production") {
   (window as unknown as { __game: typeof useGameStore }).__game = useGameStore;
 }

@@ -28,6 +28,6 @@ export const carFrame: CarFrameState = {
 
 // Dev/preview helper (mirrors window.__game): lets you inspect the live
 // per-frame car state from the browser console.
-if (typeof window !== "undefined") {
+if (typeof window !== "undefined" && process.env.NODE_ENV !== "production") {
   (window as unknown as { __car: CarFrameState }).__car = carFrame;
 }

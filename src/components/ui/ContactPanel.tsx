@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Mail, Gamepad2, Copy, Check, type LucideIcon } from "lucide-react";
+import { X, Mail, Gamepad2, Link2, Copy, Check, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { useGameStore } from "@/store/gameStore";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 const iconMap: Record<string, LucideIcon> = {
   mail: Mail,
   "gamepad-2": Gamepad2,
+  link: Link2,
 };
 
 export function ContactPanel() {
@@ -19,12 +20,23 @@ export function ContactPanel() {
 
   const Icon = contact ? iconMap[contact.icon] || Mail : Mail;
 
-  const handleCopy = () => {
-    if (contact) {
-      navigator.clipboard.writeText(contact.value);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    if (!contact) return;
+    try {
+      await navigator.clipboard.writeText(contact.value);
+    } catch {
+      // Fallback for browsers / insecure origins without Clipboard API.
+      const input = document.createElement("textarea");
+      input.value = contact.value;
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      document.body.removeChild(input);
     }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
